@@ -8,7 +8,9 @@ COLOURS = {"[WEAK": "#d97706", "[MISSING]": "#2563eb"}
 def card(finding):
     colour = "#6b7280"
     level = "Info"
-    if finding.startswith("[WEAK"):
+    if finding.startswith("[POSSIBLE"):
+        level, colour = "High", "#dc2626"
+    elif finding.startswith("[WEAK"):
         level = "Medium"
     elif finding.startswith("[MISSING]"):
         level = "Low"

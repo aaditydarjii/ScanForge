@@ -1,4 +1,5 @@
 FIXES = {
+    "[POSSIBLE XSS]": "Encode user input before showing it (Python: html.escape)",
     "Content-Security-Policy": "Send the header. Start with: default-src 'self'",
     "X-Frame-Options": "Send the header with value DENY",
     "X-Content-Type-Options": "Send the header with value nosniff",

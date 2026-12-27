@@ -1,3 +1,4 @@
+from xss import check_xss
 from history import compare
 from history import compare
 from html.parser import HTMLParser
@@ -44,6 +45,9 @@ def scan(start, limit=20):
         for check in [check_headers, check_cookies, check_server]:
             for finding in check(response.headers):
                 found.setdefault(finding, []).append(path)
+
+        for finding in check_xss(url, build_opener(NoRedirect)):
+            found.setdefault(finding, []).append(path)
 
         finder = LinkFinder()
         if "text/html" in response.headers.get("Content-Type", ""):
