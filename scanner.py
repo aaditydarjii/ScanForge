@@ -1,3 +1,5 @@
+from history import compare
+from history import compare
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from urllib.parse import urldefrag, urljoin, urlsplit
@@ -58,4 +60,6 @@ def scan(start, limit=20):
 
     findings = [f"{f} (on {', '.join(p)})" for f, p in found.items()]
     print("Pages scanned:", visited)
-    return save_report(start, status, findings).read_text(encoding="utf-8")
+    summary = compare(start, [f"{f} on {p}" for f, paths in found.items() for p in paths])
+    page = save_report(start, status, findings).read_text(encoding="utf-8")
+    return page.replace("</h2>", f"</h2><p><b>{summary}</b></p>", 1)
