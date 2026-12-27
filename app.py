@@ -1,31 +1,11 @@
 import secrets
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
 
-from checks import check_headers, check_cookies, check_server
-from report import save_report
+from scanner import scan
 
 TOKEN = secrets.token_hex(16)
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-def scan(url):
-    parts = urlsplit(url)
-    if parts.scheme not in ("http", "https") or parts.hostname not in ("127.0.0.1", "localhost"):
-        raise ValueError("Only your own computer (127.0.0.1 or localhost) is allowed for now")
-    try:
-        response = build_opener(NoRedirect).open(url, timeout=5)
-    except HTTPError as error:
-        response = error
-    findings = []
-    for check in [check_headers, check_cookies, check_server]:
-        findings += check(response.headers)
-    return save_report(url, response.status, findings).read_text(encoding="utf-8")
 
 def home(message=""):
     return f"""<!doctype html><meta charset="utf-8"><title>ScanForge</title>

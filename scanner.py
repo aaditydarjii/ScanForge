@@ -1,0 +1,61 @@
+from html.parser import HTMLParser
+from urllib.error import HTTPError
+from urllib.parse import urldefrag, urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, build_opener
+
+from checks import check_headers, check_cookies, check_server
+from report import save_report
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+class LinkFinder(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        href = dict(attrs).get("href")
+        if tag == "a" and href:
+            self.links.append(href)
+
+def scan(start, limit=20):
+    first = urlsplit(start)
+    if first.scheme not in ("http", "https") or first.hostname not in ("127.0.0.1", "localhost"):
+        raise ValueError("Only 127.0.0.1 or localhost is allowed for now")
+
+    if not first.path:
+        start = first._replace(path="/").geturl()
+    queue, seen, found, status = [start], {start}, {}, None
+    visited = 0
+    while queue and visited < limit:
+        url = queue.pop(0)
+        visited += 1
+        try:
+            response = build_opener(NoRedirect).open(url, timeout=5)
+        except HTTPError as error:
+            response = error
+        status = status or response.status
+        path = urlsplit(url).path or "/"
+
+        for check in [check_headers, check_cookies, check_server]:
+            for finding in check(response.headers):
+                found.setdefault(finding, []).append(path)
+
+        finder = LinkFinder()
+        if "text/html" in response.headers.get("Content-Type", ""):
+            finder.feed(response.read(1_000_000).decode(errors="replace"))
+        if response.headers.get("Location"):
+            finder.links.append(response.headers["Location"])
+
+        for link in finder.links:
+            new = urldefrag(urljoin(url, link))[0]
+            same_site = urlsplit(new)[:2] == first[:2]
+            if same_site and new not in seen and "logout" not in new:
+                seen.add(new)
+                queue.append(new)
+
+    findings = [f"{f} (on {', '.join(p)})" for f, p in found.items()]
+    print("Pages scanned:", visited)
+    return save_report(start, status, findings).read_text(encoding="utf-8")
