@@ -6,6 +6,7 @@ A beginner web security scanner. It crawls a local site, runs passive checks and
 - Missing security headers
 - Cookies without HttpOnly, Secure or SameSite
 - Server version disclosure
+- Possible SQL injection (error based)
 - Directory listing
 - Possible reflected XSS in URL parameters
 
@@ -25,7 +26,7 @@ Open http://127.0.0.1:5050
 - Up to 20 pages
 - No login support, no JavaScript crawling
 - XSS check covers only URL parameters in links, not forms
-- No SQL injection check yet
+- SQL injection check only detects visible database errors in URL parameters
 
 ## Tested on
 - Kali Linux (VMware Fusion, Apple Silicon)
