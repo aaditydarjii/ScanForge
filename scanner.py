@@ -1,3 +1,4 @@
+import time
 from listing import check_listing
 from xss import check_xss
 from history import compare
@@ -36,6 +37,7 @@ def scan(start, limit=20):
     while queue and visited < limit:
         url = queue.pop(0)
         visited += 1
+        time.sleep(0.2)
         try:
             response = build_opener(NoRedirect).open(url, timeout=5)
         except HTTPError as error:

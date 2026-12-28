@@ -14,6 +14,7 @@ def home(message=""):
 <form method="post">
 <input type="hidden" name="token" value="{TOKEN}">
 <input name="url" size="40" value="http://127.0.0.1:8001">
+<label><input type="checkbox" name="permit" required> I have permission to scan this</label>
 <button>Scan</button>
 </form>
 <p>{escape(message)}</p>"""
@@ -36,6 +37,8 @@ class App(BaseHTTPRequestHandler):
         if form.get("token", [""])[0] != TOKEN:
             return self.send_error(403)
         try:
+            if "permit" not in form:
+                raise ValueError("Tick the permission box first")
             page = scan(form.get("url", [""])[0].strip())
             page += '<p><a style="color:#60a5fa" href="/">Scan again</a></p>'
         except Exception as error:
