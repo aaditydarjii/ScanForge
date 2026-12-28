@@ -6,6 +6,7 @@ A beginner web security scanner. It crawls a local site, runs passive checks and
 - Missing security headers
 - Cookies without HttpOnly, Secure or SameSite
 - Server version disclosure
+- Directory listing
 - Possible reflected XSS in URL parameters
 
 ## Run

@@ -1,4 +1,5 @@
 FIXES = {
+    "[DIRECTORY LISTING]": "Turn off directory listing (auto-index) on the server",
     "[POSSIBLE XSS]": "Encode user input before showing it (Python: html.escape)",
     "Content-Security-Policy": "Send the header. Start with: default-src 'self'",
     "X-Frame-Options": "Send the header with value DENY",

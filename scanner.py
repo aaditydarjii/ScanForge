@@ -1,3 +1,4 @@
+from listing import check_listing
 from xss import check_xss
 from history import compare
 from history import compare
@@ -51,7 +52,10 @@ def scan(start, limit=20):
 
         finder = LinkFinder()
         if "text/html" in response.headers.get("Content-Type", ""):
-            finder.feed(response.read(1_000_000).decode(errors="replace"))
+            body = response.read(1_000_000).decode(errors="replace")
+            for finding in check_listing(body):
+                found.setdefault(finding, []).append(path)
+            finder.feed(body)
         if response.headers.get("Location"):
             finder.links.append(response.headers["Location"])
 
