@@ -1,3 +1,4 @@
+from evidence import remember
 import re
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -23,4 +24,5 @@ def check_sqli(url, opener):
         test[i] = (name, value + "'")
         if has_error(parts._replace(query=urlencode(test)).geturl(), opener):
             findings.append(f"[POSSIBLE SQLI] parameter '{name}' causes a database error")
+            remember(findings[-1], f"GET {parts._replace(query=urlencode(test)).geturl()} returned a database error")
     return findings

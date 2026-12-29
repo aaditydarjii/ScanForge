@@ -2,6 +2,8 @@
 
 A beginner web security scanner. It crawls a local site, runs passive checks and a basic XSS test and creates an HTML report with suggested fixes.
 
+Each finding shows severity, confidence and evidence.
+
 ## Checks
 - Missing security headers
 - Cookies without HttpOnly, Secure or SameSite

@@ -1,3 +1,4 @@
+from evidence import confidence_for, evidence_for
 from fixes import fix_for
 from datetime import datetime
 from html import escape
@@ -19,7 +20,7 @@ def card(finding):
             colour = value
     return (f'<div style="background:#1f2937;padding:14px;margin:10px 0;'
             f'border-left:6px solid {colour}">'
-            f'<b style="color:{colour}">{level}</b><br>{escape(finding)}<br><small>Fix: {escape(fix_for(finding))}</small></div>')
+            f'<b style="color:{colour}">{level}</b><br>{escape(finding)}<br><small>Confidence: {confidence_for(finding)}<br>Evidence: {escape(evidence_for(finding))}<br>Fix: {escape(fix_for(finding))}</small></div>')
 
 def save_report(url, status, findings):
     cards = "".join(card(f) for f in findings)
