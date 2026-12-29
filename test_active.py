@@ -4,7 +4,7 @@ from html import escape
 from urllib.parse import unquote_plus
 
 from forms import form_links
-from scanner import LinkFinder, scan
+from scanner import LinkFinder, make_opener, scan
 from sqli import check_sqli
 from xss import check_xss
 
@@ -45,6 +45,13 @@ class TestActive(unittest.TestCase):
     def test_post_form_skipped(self):
         html = '<form method="post"><input name="n"></form>'
         self.assertEqual(form_links(html), [])
+
+    def test_password_form_skipped(self):
+        html = '<form><input type="password" name="p"></form>'
+        self.assertEqual(form_links(html), [])
+
+    def test_cookie_opener(self):
+        self.assertIn(("Cookie", "a=b"), make_opener("a=b").addheaders)
 
     def test_link_found(self):
         finder = LinkFinder()

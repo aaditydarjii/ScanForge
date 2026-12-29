@@ -14,6 +14,7 @@ def home(message=""):
 <form method="post">
 <input type="hidden" name="token" value="{TOKEN}">
 <input name="url" size="40" value="http://127.0.0.1:8001">
+<input name="cookie" size="40" placeholder="Session cookie (optional)"><br>
 <label><input type="checkbox" name="permit" required> I have permission to scan this</label>
 <button>Scan</button>
 </form>
@@ -39,7 +40,7 @@ class App(BaseHTTPRequestHandler):
         try:
             if "permit" not in form:
                 raise ValueError("Tick the permission box first")
-            page = scan(form.get("url", [""])[0].strip())
+            page = scan(form.get("url", [""])[0].strip(), cookie=form.get("cookie", [""])[0].strip())
             page += '<p><a style="color:#60a5fa" href="/">Scan again</a></p>'
         except Exception as error:
             page = home(f"Scan failed: {error}")

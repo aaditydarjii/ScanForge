@@ -11,7 +11,9 @@ class FormFinder(HTMLParser):
         if tag == "form" and (a.get("method") or "get").lower() == "get":
             self.action, self.fields = a.get("action") or "", {}
         elif tag in ("input", "textarea", "select") and self.fields is not None:
-            if a.get("name") and a.get("type") not in ("file", "reset", "button"):
+            if a.get("type") == "password":
+                self.fields = None  # never submit password forms
+            elif a.get("name") and a.get("type") not in ("file", "reset", "button"):
                 self.fields[a["name"]] = a.get("value") or "test"
 
     def handle_endtag(self, tag):

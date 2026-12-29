@@ -26,7 +26,13 @@ class LinkFinder(HTMLParser):
         if tag == "a" and href:
             self.links.append(href)
 
-def scan(start, limit=20):
+def make_opener(cookie):
+    opener = build_opener(NoRedirect)
+    if cookie:
+        opener.addheaders.append(("Cookie", cookie))
+    return opener
+
+def scan(start, limit=20, cookie=""):
     first = urlsplit(start)
     if first.scheme not in ("http", "https") or first.hostname not in ("127.0.0.1", "localhost"):
         raise ValueError("Only 127.0.0.1 or localhost is allowed for now")
@@ -40,7 +46,7 @@ def scan(start, limit=20):
         visited += 1
         time.sleep(0.2)
         try:
-            response = build_opener(NoRedirect).open(url, timeout=5)
+            response = make_opener(cookie).open(url, timeout=5)
         except HTTPError as error:
             response = error
         status = status or response.status
@@ -50,7 +56,7 @@ def scan(start, limit=20):
             for finding in check(response.headers):
                 found.setdefault(finding, []).append(path)
 
-        for finding in check_xss(url, build_opener(NoRedirect)) + check_sqli(url, build_opener(NoRedirect)):
+        for finding in check_xss(url, make_opener(cookie)) + check_sqli(url, make_opener(cookie)):
             found.setdefault(finding, []).append(path)
 
         finder = LinkFinder()
@@ -66,7 +72,7 @@ def scan(start, limit=20):
         for link in finder.links:
             new = urldefrag(urljoin(url, link))[0]
             same_site = urlsplit(new)[:2] == first[:2]
-            if same_site and new not in seen and "logout" not in new:
+            if same_site and new not in seen and not any(w in new for w in ("logout", "csrf", "setup.php", "security.php")):
                 seen.add(new)
                 queue.append(new)
 
