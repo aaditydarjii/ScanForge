@@ -32,7 +32,7 @@ def make_opener(cookie):
         opener.addheaders.append(("Cookie", cookie))
     return opener
 
-def scan(start, limit=20, cookie=""):
+def scan(start, limit=60, cookie=""):
     first = urlsplit(start)
     if first.scheme not in ("http", "https") or first.hostname not in ("127.0.0.1", "localhost"):
         raise ValueError("Only 127.0.0.1 or localhost is allowed for now")
@@ -76,7 +76,7 @@ def scan(start, limit=20, cookie=""):
                 seen.add(new)
                 queue.append(new)
 
-    findings = [f"{f} (on {', '.join(p)})" for f, p in found.items()]
+    findings = [f"{f} (on {', '.join(dict.fromkeys(p))})" for f, p in found.items()]
     print("Pages scanned:", visited)
     summary = compare(start, [f"{f} on {p}" for f, paths in found.items() for p in paths])
     page = save_report(start, status, findings).read_text(encoding="utf-8")

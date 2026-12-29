@@ -21,4 +21,6 @@ def evidence_for(finding):
 
 def confidence_for(finding):
     sure = ("[MISSING]", "[WEAK COOKIE]", "[INFO LEAK]")
+    if "server error" in finding:
+        return "Low"
     return "High" if finding.startswith(sure) else "Medium"

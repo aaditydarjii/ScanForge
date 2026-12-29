@@ -38,3 +38,9 @@ Other operating systems are not tested yet.
 
 ## Legal
 Scan only systems you own or have permission to test.
+
+## DVWA results
+Tested on the Kali DVWA package, security level Low.
+
+- Found: reflected XSS, SQL injection (low confidence)
+- Missed: blind SQL injection, stored XSS, DOM XSS, command injection, file inclusion and open redirect, among others
