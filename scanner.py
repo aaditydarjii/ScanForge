@@ -1,3 +1,4 @@
+from redirect import check_redirect
 from sqli import check_sqli
 from forms import form_links
 import time
@@ -56,7 +57,7 @@ def scan(start, limit=60, cookie=""):
             for finding in check(response.headers):
                 found.setdefault(finding, []).append(path)
 
-        for finding in check_xss(url, make_opener(cookie)) + check_sqli(url, make_opener(cookie)):
+        for finding in check_xss(url, make_opener(cookie)) + check_sqli(url, make_opener(cookie)) + check_redirect(url, make_opener(cookie)):
             found.setdefault(finding, []).append(path)
 
         finder = LinkFinder()

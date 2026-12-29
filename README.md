@@ -8,6 +8,7 @@ Each finding shows severity, confidence and evidence.
 - Missing security headers
 - Cookies without HttpOnly, Secure or SameSite
 - Server version disclosure
+- Open redirect
 - Possible SQL injection (error based)
 - Directory listing
 - Possible reflected XSS in URL parameters

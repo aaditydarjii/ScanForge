@@ -1,4 +1,5 @@
 FIXES = {
+    "[OPEN REDIRECT]": "Only redirect to addresses on an allowed list",
     "[POSSIBLE SQLI]": "Use parameterised queries, never join user input into SQL",
     "[DIRECTORY LISTING]": "Turn off directory listing (auto-index) on the server",
     "[POSSIBLE XSS]": "Encode user input before showing it (Python: html.escape)",

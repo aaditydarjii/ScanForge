@@ -4,14 +4,14 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
-COLOURS = {"[DIRECTORY": "#d97706", "[WEAK": "#d97706", "[MISSING]": "#2563eb"}
+COLOURS = {"[OPEN": "#d97706", "[DIRECTORY": "#d97706", "[WEAK": "#d97706", "[MISSING]": "#2563eb"}
 
 def card(finding):
     colour = "#6b7280"
     level = "Info"
     if finding.startswith("[POSSIBLE"):
         level, colour = "High", "#dc2626"
-    elif finding.startswith(("[WEAK", "[DIRECTORY")):
+    elif finding.startswith(("[WEAK", "[DIRECTORY", "[OPEN")):
         level = "Medium"
     elif finding.startswith("[MISSING]"):
         level = "Low"
