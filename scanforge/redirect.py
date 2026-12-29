@@ -1,7 +1,7 @@
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from evidence import remember
+from scanforge.evidence import remember
 
 MARKER = "https://scanforge.invalid/"  # not a real site, never visited
 

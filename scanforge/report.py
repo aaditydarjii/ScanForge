@@ -2,9 +2,9 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
-from evidence import confidence_for, evidence_for
-from fixes import fix_for
-from ui import STYLE
+from scanforge.evidence import confidence_for, evidence_for
+from scanforge.fixes import fix_for
+from scanforge.ui import STYLE
 
 COLOURS = {"High": "#b4232c", "Medium": "#b7791f", "Low": "#2c5282", "Info": "#718096"}
 ORDER = list(COLOURS)

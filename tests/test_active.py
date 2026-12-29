@@ -3,10 +3,10 @@ from email.message import Message
 from html import escape
 from urllib.parse import unquote_plus
 
-from forms import form_links
-from scanner import LinkFinder, make_opener, scan
-from sqli import check_sqli
-from xss import check_xss
+from scanforge.forms import form_links
+from scanforge.scanner import LinkFinder, make_opener, scan
+from scanforge.sqli import check_sqli
+from scanforge.xss import check_xss
 
 class FakeSite:
     def __init__(self, page):

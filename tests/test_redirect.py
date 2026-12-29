@@ -1,7 +1,7 @@
 import unittest
 from email.message import Message
 
-from redirect import MARKER, check_redirect
+from scanforge.redirect import MARKER, check_redirect
 
 class FakeSite:
     def __init__(self, location):

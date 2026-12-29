@@ -1,4 +1,4 @@
-from evidence import remember
+from scanforge.evidence import remember
 import secrets
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit

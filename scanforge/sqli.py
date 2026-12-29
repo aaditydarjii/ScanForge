@@ -2,7 +2,7 @@ import re
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from evidence import remember
+from scanforge.evidence import remember
 
 ERRORS = r"error in your sql syntax|sqlite3\.OperationalError|unclosed quotation mark|syntax error at or near"
 

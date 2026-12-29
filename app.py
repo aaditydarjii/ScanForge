@@ -1,10 +1,10 @@
-from ui import STYLE
+from scanforge.ui import STYLE
 import secrets
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-from scanner import scan
+from scanforge.scanner import scan
 
 TOKEN = secrets.token_hex(16)
 

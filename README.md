@@ -49,22 +49,17 @@ Web page -> Crawler -> Checks -> History (SQLite) -> HTML report
 
 ## Project structure
 
-| File | Purpose |
-| --- | --- |
-| `app.py` | Web interface |
-| `scanner.py` | Crawler and scan control |
-| `checks.py`, `listing.py` | Passive checks |
-| `xss.py`, `sqli.py`, `redirect.py` | Active checks |
-| `forms.py` | Reads GET forms |
-| `report.py`, `ui.py` | Report and design |
-| `evidence.py`, `fixes.py` | Evidence, confidence and fix advice |
-| `history.py` | Scan comparison |
-| `testlab.py` | Practice site |
+~~~
+app.py          Web interface (start here)
+testlab.py      Practice site
+scanforge/      Scanner: crawler, checks, report and history
+tests/          Automated tests
+~~~
 
 ## Testing
 
 ~~~bash
-python3 -m unittest test_checks test_active test_sqli500 test_redirect
+python3 -m unittest discover tests
 ~~~
 
 **DVWA, security level Low**

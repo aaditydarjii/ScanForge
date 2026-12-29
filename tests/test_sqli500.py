@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-import sqli
+from scanforge import sqli
 
 URL = "http://127.0.0.1/page?id=1"
 

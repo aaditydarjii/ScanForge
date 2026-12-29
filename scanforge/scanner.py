@@ -1,17 +1,17 @@
-from redirect import check_redirect
-from sqli import check_sqli
-from forms import form_links
+from scanforge.redirect import check_redirect
+from scanforge.sqli import check_sqli
+from scanforge.forms import form_links
 import time
-from listing import check_listing
-from xss import check_xss
-from history import compare
+from scanforge.listing import check_listing
+from scanforge.xss import check_xss
+from scanforge.history import compare
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from urllib.parse import urldefrag, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
-from checks import check_headers, check_cookies, check_server
-from report import save_report
+from scanforge.checks import check_headers, check_cookies, check_server
+from scanforge.report import save_report
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):

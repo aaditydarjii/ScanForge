@@ -1,8 +1,8 @@
 import unittest
 from email.message import Message
 
-from checks import check_cookies, check_headers, check_server
-from listing import check_listing
+from scanforge.checks import check_cookies, check_headers, check_server
+from scanforge.listing import check_listing
 
 def headers(name=None, value=None):
     message = Message()
