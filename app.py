@@ -1,3 +1,4 @@
+from ui import STYLE
 import secrets
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -8,17 +9,23 @@ from scanner import scan
 TOKEN = secrets.token_hex(16)
 
 def home(message=""):
-    return f"""<!doctype html><meta charset="utf-8"><title>ScanForge</title>
-<body style="background:#111827;color:#f3f4f6;font-family:sans-serif;padding:30px">
+    return f"""<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScanForge</title>{STYLE}
+<main>
 <h1>ScanForge</h1>
-<form method="post">
+<div class="line"></div>
+<p>Find common web security issues, with evidence and fixes.</p>
+<form method="post" class="box">
 <input type="hidden" name="token" value="{TOKEN}">
-<input name="url" size="40" value="http://127.0.0.1:8001">
-<input name="cookie" size="40" placeholder="Session cookie (optional)"><br>
+<input name="url" value="http://127.0.0.1:8001" aria-label="Target URL">
+<input name="cookie" placeholder="Session cookie (optional)">
 <label><input type="checkbox" name="permit" required> I have permission to scan this</label>
-<button>Scan</button>
+<button>Start scan</button>
 </form>
-<p>{escape(message)}</p>"""
+<p><b>{escape(message)}</b></p>
+<small>Local targets only: 127.0.0.1 and localhost.</small>
+</main>"""
 
 class App(BaseHTTPRequestHandler):
     def send(self, page):
@@ -41,7 +48,7 @@ class App(BaseHTTPRequestHandler):
             if "permit" not in form:
                 raise ValueError("Tick the permission box first")
             page = scan(form.get("url", [""])[0].strip(), cookie=form.get("cookie", [""])[0].strip())
-            page += '<p><a style="color:#60a5fa" href="/">Scan again</a></p>'
+            page += '<p><a class="again" href="/">Scan again</a></p>'
         except Exception as error:
             page = home(f"Scan failed: {error}")
         self.send(page)

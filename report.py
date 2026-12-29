@@ -1,40 +1,60 @@
-from evidence import confidence_for, evidence_for
-from fixes import fix_for
 from datetime import datetime
 from html import escape
 from pathlib import Path
 
-COLOURS = {"[OPEN": "#d97706", "[DIRECTORY": "#d97706", "[WEAK": "#d97706", "[MISSING]": "#2563eb"}
+from evidence import confidence_for, evidence_for
+from fixes import fix_for
+from ui import STYLE
+
+COLOURS = {"High": "#b4232c", "Medium": "#b7791f", "Low": "#2c5282", "Info": "#718096"}
+ORDER = list(COLOURS)
+
+def level_for(finding):
+    if finding.startswith("[POSSIBLE"):
+        return "High"
+    if finding.startswith(("[WEAK", "[DIRECTORY", "[OPEN")):
+        return "Medium"
+    if finding.startswith("[MISSING]"):
+        return "Low"
+    return "Info"
 
 def card(finding):
-    colour = "#6b7280"
-    level = "Info"
-    if finding.startswith("[POSSIBLE"):
-        level, colour = "High", "#dc2626"
-    elif finding.startswith(("[WEAK", "[DIRECTORY", "[OPEN")):
-        level = "Medium"
-    elif finding.startswith("[MISSING]"):
-        level = "Low"
-    for tag, value in COLOURS.items():
-        if finding.startswith(tag):
-            colour = value
-    return (f'<div style="background:#1f2937;padding:14px;margin:10px 0;'
-            f'border-left:6px solid {colour}">'
-            f'<b style="color:{colour}">{level}</b><br>{escape(finding)}<br><small>Confidence: {confidence_for(finding)}<br>Evidence: {escape(evidence_for(finding))}<br>Fix: {escape(fix_for(finding))}</small></div>')
+    level = level_for(finding)
+    colour = COLOURS[level]
+    title, _, pages = finding.partition(" (on ")
+    tag, _, detail = title.partition("] ")
+    name = tag.lstrip("[").capitalize().replace("xss", "XSS").replace("sqli", "SQL injection")
+    where = f"<details><summary>Affected pages</summary>{escape(pages.rstrip(')'))}</details>" if pages else ""
+    return (f'<div class="card" style="border-left-color:{colour}">'
+            f'<span class="badge" style="color:{colour}">{level} severity</span>'
+            f'<p><b>{escape(name)}:</b> {escape(detail)}</p>'
+            f'<p><small>Confidence: {confidence_for(finding)} | Evidence: {escape(evidence_for(finding))}</small></p>'
+            f'<p><b>Fix:</b> {escape(fix_for(finding))}</p>{where}</div>')
 
 def save_report(url, status, findings):
-    cards = "".join(card(f) for f in findings)
+    ranked = sorted(findings, key=lambda f: ORDER.index(level_for(f)))
+    tiles = "".join(
+        f'<div class="tile"><b style="color:{colour}">{sum(level_for(f) == level for f in findings)}</b>{level}</div>'
+        for level, colour in COLOURS.items()
+    )
+    cards = "".join(card(f) for f in ranked)
     page = f"""<!doctype html>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScanForge Report</title>
-<body style="background:#111827;color:#f3f4f6;font-family:sans-serif;padding:30px">
+{STYLE}
+<main>
 <h1>ScanForge Report</h1>
-<p>Target: {escape(url)}</p>
-<p>Status: {status}</p>
-<p>Scanned: {datetime.now():%d-%m-%Y %H:%M:%S}</p>
-<h2>Findings: {len(findings)}</h2>
+<div class="line"></div>
+<div class="box">
+<b>Target:</b> {escape(url)}<br>
+<b>Status:</b> {status}<br>
+<b>Scanned:</b> {datetime.now():%d %b %Y, %H:%M}
+</div>
+<div class="tiles">{tiles}</div>
+<h2>Findings ({len(findings)})</h2>
 {cards}
-</body>
+</main>
 """
     path = Path("report.html")
     path.write_text(page, encoding="utf-8")
