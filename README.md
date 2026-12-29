@@ -30,6 +30,7 @@ Open http://127.0.0.1:5050
 
 ## Tested on
 - Kali Linux (VMware Fusion, Apple Silicon)
+- macOS (Apple Silicon)
 
 Other operating systems are not tested yet.
 
