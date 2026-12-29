@@ -1,7 +1,8 @@
+from sqli import check_sqli
+from forms import form_links
 import time
 from listing import check_listing
 from xss import check_xss
-from history import compare
 from history import compare
 from html.parser import HTMLParser
 from urllib.error import HTTPError
@@ -49,7 +50,7 @@ def scan(start, limit=20):
             for finding in check(response.headers):
                 found.setdefault(finding, []).append(path)
 
-        for finding in check_xss(url, build_opener(NoRedirect)):
+        for finding in check_xss(url, build_opener(NoRedirect)) + check_sqli(url, build_opener(NoRedirect)):
             found.setdefault(finding, []).append(path)
 
         finder = LinkFinder()
@@ -58,6 +59,7 @@ def scan(start, limit=20):
             for finding in check_listing(body):
                 found.setdefault(finding, []).append(path)
             finder.feed(body)
+            finder.links += form_links(body)
         if response.headers.get("Location"):
             finder.links.append(response.headers["Location"])
 

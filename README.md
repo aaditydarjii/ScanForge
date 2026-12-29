@@ -25,7 +25,7 @@ Open http://127.0.0.1:5050
 - Scans only 127.0.0.1 and localhost
 - Up to 20 pages
 - No login support, no JavaScript crawling
-- XSS check covers only URL parameters in links, not forms
+- XSS and SQL injection checks cover links and GET forms, not POST forms
 - SQL injection check only detects visible database errors in URL parameters
 
 ## Tested on

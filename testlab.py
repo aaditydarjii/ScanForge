@@ -2,19 +2,27 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-LINKS = '<a href="/">Home</a> <a href="/about">About</a> <a href="/login">Login</a> <a href="/search?q=test">Search</a> <a href="/safe?q=test">Safe</a> <a href="/files">Files</a>'
+PAGES = ["/", "/about", "/login", "/search?q=test", "/safe?q=test", "/files", "/item?id=1", "/contact"]
+LINKS = " ".join(f'<a href="{p}">{p}</a>' for p in PAGES)
 
 class Page(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
-        q = parse_qs(parts.query).get("q", [""])[0]
+        query = parse_qs(parts.query)
+        q = query.get("q", [""])[0]
         text = ""
         if parts.path == "/search":
-            text = q            # unsafe on purpose
+            text = q  # unsafe on purpose
         if parts.path == "/safe":
-            text = escape(q)    # safe
+            text = escape(q)
         if parts.path == "/files":
             text = "<h1>Index of /files</h1>"
+        if parts.path == "/item" and "'" in query.get("id", [""])[0]:
+            text = "You have an error in your SQL syntax"  # fake error
+        if parts.path == "/contact":
+            text = '<form action="/result"><input name="name"></form>'
+        if parts.path == "/result":
+            text = query.get("name", [""])[0]  # unsafe on purpose
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         if parts.path == "/login":
