@@ -1,71 +1,107 @@
+<div align="center">
+
 # ScanForge
 
-**A beginner-friendly web security scanner that explains what it finds.**
+**A beginner-friendly web security scanner that explains what it finds**
 
-ScanForge crawls a locally hosted website, checks for common weaknesses and produces a clear report with severity, confidence, evidence and a suggested fix. It is written in Python using only the standard library.
+![Python](https://img.shields.io/badge/Python-3-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-none-success)
+![Status](https://img.shields.io/badge/status-learning%20project-b08d57)
 
-> A learning project built during a cyber security internship. It is not a replacement for established scanners.
+[Features](#features) · [Quick start](#quick-start) · [Scoring](#security-score) · [Results](#test-results) · [Roadmap](#roadmap)
+
+</div>
+
+---
+
+## Overview
+
+ScanForge crawls a locally hosted website, checks it for common weaknesses and produces a clear report: **what is wrong, how serious it is and how to fix it**.
+
+It was built during a cyber security internship to learn how scanners work. It does not replace established tools such as ZAP or Burp Suite.
 
 ## Features
 
 - Crawls links and GET forms on the same site
-- Ranks findings by severity, with evidence and fix advice
-- Compares each scan with the previous one (fixed, new, still open)
-- Accepts a session cookie for pages behind a login
-- Simple web interface with a permission check
+- Security score out of 100 with a risk ring
+- Severity, confidence, evidence and fix advice for each finding
+- Comparison with the previous scan: fixed, new and still open
+- Optional session cookie for pages behind a login
+- Uses only the Python standard library
 
 ## Checks
 
-| Check | Severity |
-| --- | --- |
-| Reflected XSS (possible) | High |
-| SQL injection (possible) | High |
-| Open redirect | Medium |
-| Directory listing | Medium |
-| Cookies without HttpOnly, Secure or SameSite | Medium |
-| Missing security headers | Low |
-| Server version disclosure | Info |
+| Check | What it means | Severity |
+| --- | --- | --- |
+| Reflected XSS (possible) | Input may run as code in the page | High |
+| SQL injection (possible) | Input may reach the database query | High |
+| Open redirect | Links can forward users to any site | Medium |
+| Directory listing | Folder contents are visible | Medium |
+| Cookie safety | Missing HttpOnly, Secure or SameSite | Medium |
+| Security headers | Browser protections are not enabled | Low |
+| Server version | Software versions are revealed | Info |
 
 ## Quick start
 
-Requires Python 3 (developed on 3.14). Nothing else to install.
+Requires [Python 3](https://www.python.org/downloads/) (developed on 3.14).
 
 ~~~bash
 git clone https://github.com/aaditydarjii/ScanForge.git
 cd ScanForge
-python3 testlab.py &     # deliberately unsafe practice site
-python3 app.py
+python3 testlab.py &     # practice site, unsafe on purpose
+python3 app.py           # scanner
 ~~~
 
-Open `http://127.0.0.1:5050` and scan `http://127.0.0.1:8001`.
+Open `http://127.0.0.1:5050`, confirm permission and scan `http://127.0.0.1:8001`.
 
-On Windows (not yet tested) use `start python testlab.py`, then `python app.py`.
+On Windows (not yet tested): `start python testlab.py`, then `python app.py`.
 
 ## How it works
 
+~~~mermaid
+flowchart LR
+    A[Target URL] --> B[Crawler]
+    B --> C[Security checks]
+    C --> D[History in SQLite]
+    D --> E[HTML report]
 ~~~
-Web page -> Crawler -> Checks -> History (SQLite) -> HTML report
-~~~
+
+## Security score
+
+The score starts at 100. Points are removed once for each type of problem found.
+
+| Problem | Points |
+| --- | --- |
+| XSS, SQL injection | 25 each |
+| Open redirect, directory listing, cookies, headers | 10 each |
+| Server version | 5 |
+
+This is ScanForge's own simple rule, not an industry standard. A high score does not prove a site is secure.
 
 ## Project structure
 
 ~~~
 app.py          Web interface (start here)
 testlab.py      Practice site
-scanforge/      Scanner: crawler, checks, report and history
+scanforge/      Crawler, checks, report and history
 tests/          Automated tests
 ~~~
 
-## Testing
+## Running the tests
 
 ~~~bash
 python3 -m unittest discover tests
 ~~~
 
-**DVWA, security level Low**
+## Test results
 
-- Found: reflected XSS, SQL injection (low confidence), open redirect
-- Missed: blind SQL injection, stored XSS, DOM XSS, command injection and file inclusion, among others
+Tested against [DVWA](https://github.com/digininja/DVWA) at security level *Low*.
+
+| Found | Missed (among others) |
+| --- | --- |
+| Reflected XSS | Stored and DOM XSS |
+| SQL injection (low confidence) | Blind SQL injection |
+| Open redirect | Command injection, file inclusion |
 
 Scanning has been tried on Kali Linux and, with an earlier version, on macOS.
 
@@ -73,8 +109,14 @@ Scanning has been tried on Kali Linux and, with an earlier version, on macOS.
 
 - Scans only `127.0.0.1` and `localhost`, up to 60 pages
 - No automatic login, POST form testing or JavaScript execution
-- XSS and SQL injection results need manual confirmation
-- A clean report does not mean a site is secure
+- XSS and SQL injection findings need manual confirmation
+
+## Roadmap
+
+- [ ] Test on Windows
+- [ ] Automatic login and safe POST form testing
+- [ ] SSL certificate checks
+- [ ] PDF export
 
 ## Responsible use
 
@@ -82,6 +124,7 @@ Scan only systems you own or have written permission to test.
 
 ## Author
 
-**Aditya** ([@aaditydarjii](https://github.com/aaditydarjii))
+**Aadity Darji** ([@aaditydarjii](https://github.com/aaditydarjii))
 
 Developed with guidance and code from an AI assistant (Claude).
+
