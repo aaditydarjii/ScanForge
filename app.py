@@ -48,7 +48,7 @@ class App(BaseHTTPRequestHandler):
             if "permit" not in form:
                 raise ValueError("Tick the permission box first")
             page = scan(form.get("url", [""])[0].strip(), cookie=form.get("cookie", [""])[0].strip())
-            page += '<p><a class="again" href="/">Scan again</a></p>'
+            page = page.replace("<h1>", '<a class="btn top" href="/">Scan again</a><h1>', 1).replace("</main>", '<div class="actions"><a class="btn" href="/">Scan again</a></div></main>')
         except Exception as error:
             page = home(f"Scan failed: {error}")
         self.send(page)

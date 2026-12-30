@@ -18,4 +18,15 @@ button{display:block;margin-top:16px;background:#1f2a44;color:#fff;border:0;bord
 .badge{font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
 small,summary{color:#6b7280}
 .again{color:#8a6a35}
+
+body{background:linear-gradient(180deg,#ece3d0 0,#f7f5f0 360px) no-repeat,#f7f5f0}
+.btn{display:inline-block;background:#1f2a44;color:#fff;text-decoration:none;padding:12px 34px;border-radius:30px;box-shadow:0 6px 16px #1f2a4433}
+.btn:hover,button:hover{background:#b08d57}
+.actions{text-align:center;margin:36px 0}
+.top{float:right;margin-top:10px;padding:8px 22px}
+button{width:100%;border-radius:30px;box-shadow:0 6px 16px #1f2a4433}
+.box{border-top:4px solid #b08d57}
+.card,.tile{transition:.2s}
+.card:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1f2a441f}
+td{padding:11px 6px;border-bottom:1px solid #eee7da}
 </style>"""

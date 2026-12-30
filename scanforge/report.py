@@ -1,3 +1,4 @@
+from scanforge.analysis import analysis_html
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -51,6 +52,7 @@ def save_report(url, status, findings):
 <b>Status:</b> {status}<br>
 <b>Scanned:</b> {datetime.now():%d %b %Y, %H:%M}
 </div>
+{analysis_html(findings)}
 <div class="tiles">{tiles}</div>
 <h2>Findings ({len(findings)})</h2>
 {cards}

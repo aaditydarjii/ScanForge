@@ -1,3 +1,4 @@
+from scanforge.analysis import note_page, reset
 from scanforge.redirect import check_redirect
 from scanforge.sqli import check_sqli
 from scanforge.forms import form_links
@@ -42,9 +43,11 @@ def scan(start, limit=60, cookie=""):
         start = first._replace(path="/").geturl()
     queue, seen, found, status = [start], {start}, {}, None
     visited = 0
+    reset()
     while queue and visited < limit:
         url = queue.pop(0)
         visited += 1
+        note_page(url)
         time.sleep(0.2)
         try:
             response = make_opener(cookie).open(url, timeout=5)
