@@ -1,3 +1,4 @@
+from scanforge.store import record
 from scanforge.analysis import analysis_html
 from datetime import datetime
 from html import escape
@@ -33,6 +34,7 @@ def card(finding):
             f'<p><b>Fix:</b> {escape(fix_for(finding))}</p>{where}</div>')
 
 def save_report(url, status, findings):
+    record(url, findings)
     ranked = sorted(findings, key=lambda f: ORDER.index(level_for(f)))
     tiles = "".join(
         f'<div class="tile"><b style="color:{colour}">{sum(level_for(f) == level for f in findings)}</b>{level}</div>'

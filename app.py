@@ -1,3 +1,5 @@
+from scanforge.download import download
+from scanforge.pages import add_menu, render
 from scanforge.ui import STYLE
 import secrets
 from html import escape
@@ -29,6 +31,7 @@ def home(message=""):
 
 class App(BaseHTTPRequestHandler):
     def send(self, page):
+        page = add_menu(page)
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
@@ -37,7 +40,9 @@ class App(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") != "127.0.0.1:5050":
             return self.send_error(403)
-        self.send(home())
+        if self.path.startswith("/download"):
+            return download(self)
+        self.send(render(self.path) or home())
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
@@ -48,7 +53,7 @@ class App(BaseHTTPRequestHandler):
             if "permit" not in form:
                 raise ValueError("Tick the permission box first")
             page = scan(form.get("url", [""])[0].strip(), cookie=form.get("cookie", [""])[0].strip())
-            page = page.replace("<h1>", '<a class="btn top" href="/">Scan again</a><h1>', 1).replace("</main>", '<div class="actions"><a class="btn" href="/">Scan again</a></div></main>')
+            page = page.replace("<h1>", '<a class="btn top" href="/">Scan again</a><h1>', 1).replace("</main>", '<div class="actions"><a class="btn" href="/download/report">Download report</a> <a class="btn" href="/download/csv">Download CSV</a> <a class="btn" href="/">Scan again</a></div></main>')
         except Exception as error:
             page = home(f"Scan failed: {error}")
         self.send(page)
