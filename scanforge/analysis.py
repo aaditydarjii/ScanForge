@@ -9,6 +9,7 @@ TESTS = [
     ("Cookie safety", "[WEAK COOKIE]", 10, False),
     ("Security headers", "[MISSING]", 10, False),
     ("Server version leak", "[INFO LEAK]", 5, False),
+    ("HTTPS certificate", "[CERTIFICATE]", 10, False),
 ]
 
 def reset():
@@ -25,6 +26,8 @@ def analysis_html(findings):
         if count:
             score -= points
             result, colour = f"Issues found ({count})", "#b4232c"
+        elif tag == "[CERTIFICATE]" and not any(u.startswith("https:") for u in PAGES):
+            result, colour = "Not tested (not HTTPS)", "#718096"
         elif needs_params and not with_params:
             result, colour = "Not tested (no parameters)", "#718096"
         else:

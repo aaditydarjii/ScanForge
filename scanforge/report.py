@@ -14,7 +14,7 @@ ORDER = list(COLOURS)
 def level_for(finding):
     if finding.startswith("[POSSIBLE"):
         return "High"
-    if finding.startswith(("[WEAK", "[DIRECTORY", "[OPEN")):
+    if finding.startswith(("[WEAK", "[DIRECTORY", "[OPEN", "[CERTIFICATE")):
         return "Medium"
     if finding.startswith("[MISSING]"):
         return "Low"

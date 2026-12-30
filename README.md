@@ -119,7 +119,6 @@ Scanning has been tried on Kali Linux and, with an earlier version, on macOS.
 
 - [ ] Test on Windows
 - [ ] Automatic login and safe POST form testing
-- [ ] SSL certificate checks
 - [ ] PDF export
 
 ## Responsible use

@@ -58,6 +58,13 @@ TOPICS = [
      "Hide version details in the server settings.",
      "# Nginx\nserver_tokens off;",
      "Versions revealed inside page content."),
+    ("HTTPS certificate", "Medium",
+     "The certificate proves a site's identity and allows an encrypted connection.",
+     "A bad or expired certificate causes warnings and weakens trust.",
+     "Connects to HTTPS targets and checks trust and expiry.",
+     "Use a certificate from a trusted authority and renew it in time.",
+     "Free certificates: Let's Encrypt",
+     "Weak settings such as old protocol versions."),
 ]
 
 def add_menu(page):
@@ -126,7 +133,7 @@ def learn():
                   f'<p><b>How ScanForge checks:</b> {escape(check)}</p><p><b>How to fix:</b> {escape(fix)}</p>'
                   f'<pre style="background:#f7f5f0;padding:12px;border-radius:6px;white-space:pre-wrap">{escape(example)}</pre>'
                   f'<p><small>Can miss: {escape(misses)}</small></p></details>')
-    return layout("Learn", "Seven common problems in simple words. Open a topic to read it.", cards)
+    return layout("Learn", "Eight common problems in simple words. Open a topic to read it.", cards)
 
 def about():
     body = box("<p>ScanForge is a web security scanner that checks a local website for common weaknesses. "

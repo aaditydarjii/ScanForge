@@ -1,4 +1,5 @@
 FIXES = {
+    "[CERTIFICATE]": "Install a valid certificate from a trusted authority and renew it in time",
     "[OPEN REDIRECT]": "Only redirect to addresses on an allowed list",
     "[POSSIBLE SQLI]": "Use parameterised queries, never join user input into SQL",
     "[DIRECTORY LISTING]": "Turn off directory listing (auto-index) on the server",

@@ -13,7 +13,7 @@ def connect():
 def level(finding):
     if finding.startswith("[POSSIBLE"):
         return "High"
-    if finding.startswith(("[WEAK", "[DIRECTORY", "[OPEN")):
+    if finding.startswith(("[WEAK", "[DIRECTORY", "[OPEN", "[CERTIFICATE")):
         return "Medium"
     return "Low" if finding.startswith("[MISSING]") else "Info"
 

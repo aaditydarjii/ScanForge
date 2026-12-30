@@ -1,3 +1,5 @@
+from urllib.request import HTTPSHandler
+from scanforge.tls import check_certificate, local_context
 from scanforge.analysis import note_page, reset
 from scanforge.redirect import check_redirect
 from scanforge.sqli import check_sqli
@@ -29,7 +31,7 @@ class LinkFinder(HTMLParser):
             self.links.append(href)
 
 def make_opener(cookie):
-    opener = build_opener(NoRedirect)
+    opener = build_opener(NoRedirect, HTTPSHandler(context=local_context()))
     if cookie:
         opener.addheaders.append(("Cookie", cookie))
     return opener
@@ -44,6 +46,8 @@ def scan(start, limit=60, cookie=""):
     queue, seen, found, status = [start], {start}, {}, None
     visited = 0
     reset()
+    for finding in check_certificate(start):
+        found.setdefault(finding, []).append("/")
     while queue and visited < limit:
         url = queue.pop(0)
         visited += 1
