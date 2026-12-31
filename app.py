@@ -59,7 +59,7 @@ class App(BaseHTTPRequestHandler):
                 raise ValueError("Tick the permission box first")
             target = form.get("url", [""])[0].strip()
             page = scan(target, cookie=build_cookie(form, target))
-            page = page.replace("<h1>", '<a class="btn top" href="/">Scan again</a><h1>', 1).replace("</main>", '<div class="actions"><a class="btn" href="/download/report">Download report</a> <a class="btn" href="/download/csv">Download CSV</a> <a class="btn" href="/">Scan again</a></div></main>')
+            page = page.replace("<h1>", '<a class="btn top" href="/">Scan again</a><h1>', 1).replace("</main>", '<div class="actions"><a class="btn" href="/download/report">Download report</a> <a class="btn" href="/download/csv">Download CSV</a> <a class="btn" href="/download/pdf">Download PDF</a> <a class="btn" href="/">Scan again</a></div></main>')
         except Exception as error:
             page = home(f"Scan failed: {error}")
         self.send(page)

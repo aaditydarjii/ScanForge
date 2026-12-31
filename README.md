@@ -25,7 +25,7 @@ It was built during a cyber security internship to learn how scanners work. It d
 - Dashboard with totals, score trend and most frequent problems
 - Scan history with score changes and findings
 - Learn page explaining each problem and its fix
-- Download the report (HTML) or results (CSV)
+- Download the report (HTML or PDF) or results (CSV)
 - Crawls links and GET forms on the same site
 - Security score out of 100 with a risk ring
 - Severity, confidence, evidence and fix advice for each finding
@@ -119,7 +119,6 @@ Scanning has been tried on Kali Linux and, with an earlier version, on macOS.
 
 - [ ] Test on Windows
 - [ ] Safe POST form testing
-- [ ] PDF export
 
 ## Responsible use
 

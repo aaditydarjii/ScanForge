@@ -1,5 +1,6 @@
 import csv
 import io
+from scanforge.pdf import pdf_report
 from pathlib import Path
 
 from scanforge.evidence import confidence_for
@@ -30,6 +31,8 @@ def one_run(handler, run_id, kind):
         return send(handler, csv_report(run), "text/csv", f"scanforge-scan-{run_id}.csv")
     if run and kind == "html" and page_for(run_id):
         return send(handler, page_for(run_id).encode("utf-8"), "text/html", f"scanforge-scan-{run_id}.html")
+    if run and kind == "pdf":
+        return send(handler, pdf_report(run), "application/pdf", f"scanforge-scan-{run_id}.pdf")
     handler.send_error(404)
 
 def download(handler):
@@ -37,6 +40,8 @@ def download(handler):
     if len(parts) == 4 and parts[1] == "run" and parts[2].isdigit():
         return one_run(handler, int(parts[2]), parts[3])
     data, report = runs(), Path("report.html")
+    if handler.path == "/download/pdf" and data:
+        return send(handler, pdf_report(data[0]), "application/pdf", "scanforge-report.pdf")
     if handler.path == "/download/report" and report.exists():
         return send(handler, report.read_bytes(), "text/html", "scanforge-report.html")
     if handler.path == "/download/csv" and data:
