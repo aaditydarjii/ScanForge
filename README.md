@@ -30,7 +30,7 @@ It was built during a cyber security internship to learn how scanners work. It d
 - Security score out of 100 with a risk ring
 - Severity, confidence, evidence and fix advice for each finding
 - Comparison with the previous scan: fixed, new and still open
-- Optional session cookie for pages behind a login
+- Automatic login, or an optional session cookie, for protected pages
 - Uses only the Python standard library
 
 ## Checks
@@ -112,13 +112,13 @@ Scanning has been tried on Kali Linux and, with an earlier version, on macOS.
 ## Limitations
 
 - Scans only `127.0.0.1` and `localhost`, up to 60 pages
-- No automatic login, POST form testing or JavaScript execution
+- No POST form testing or JavaScript execution
 - XSS and SQL injection findings need manual confirmation
 
 ## Roadmap
 
 - [ ] Test on Windows
-- [ ] Automatic login and safe POST form testing
+- [ ] Safe POST form testing
 - [ ] PDF export
 
 ## Responsible use

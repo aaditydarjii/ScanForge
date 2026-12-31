@@ -37,3 +37,20 @@ def runs():
         result.append(item)
     db.close()
     return result
+
+def pages_db():
+    db = connect()
+    db.execute("CREATE TABLE IF NOT EXISTS run_pages (run_id INTEGER, page TEXT)")
+    return db
+
+def save_page(page):
+    db = pages_db()
+    db.execute("INSERT INTO run_pages SELECT max(id), ? FROM runs", (page,))
+    db.commit()
+    db.close()
+
+def page_for(run_id):
+    db = pages_db()
+    row = db.execute("SELECT page FROM run_pages WHERE run_id=?", (run_id,)).fetchone()
+    db.close()
+    return row[0] if row else None

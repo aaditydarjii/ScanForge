@@ -1,3 +1,4 @@
+from scanforge.login import build_cookie
 from scanforge.download import download
 from scanforge.pages import add_menu, render
 from scanforge.ui import STYLE
@@ -22,6 +23,10 @@ def home(message=""):
 <input type="hidden" name="token" value="{TOKEN}">
 <input name="url" value="http://127.0.0.1:8001" aria-label="Target URL">
 <input name="cookie" placeholder="Session cookie (optional)">
+<details style="margin-bottom:12px"><summary>Log in first (optional)</summary>
+<input name="login_url" placeholder="Login page URL">
+<input name="username" placeholder="Username">
+<input name="password" type="password" placeholder="Password"></details>
 <label><input type="checkbox" name="permit" required> I have permission to scan this</label>
 <button>Start scan</button>
 </form>
@@ -52,7 +57,8 @@ class App(BaseHTTPRequestHandler):
         try:
             if "permit" not in form:
                 raise ValueError("Tick the permission box first")
-            page = scan(form.get("url", [""])[0].strip(), cookie=form.get("cookie", [""])[0].strip())
+            target = form.get("url", [""])[0].strip()
+            page = scan(target, cookie=build_cookie(form, target))
             page = page.replace("<h1>", '<a class="btn top" href="/">Scan again</a><h1>', 1).replace("</main>", '<div class="actions"><a class="btn" href="/download/report">Download report</a> <a class="btn" href="/download/csv">Download CSV</a> <a class="btn" href="/">Scan again</a></div></main>')
         except Exception as error:
             page = home(f"Scan failed: {error}")

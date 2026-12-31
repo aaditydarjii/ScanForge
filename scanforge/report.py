@@ -1,4 +1,4 @@
-from scanforge.store import record
+from scanforge.store import record, save_page
 from scanforge.analysis import analysis_html
 from datetime import datetime
 from html import escape
@@ -62,4 +62,5 @@ def save_report(url, status, findings):
 """
     path = Path("report.html")
     path.write_text(page, encoding="utf-8")
+    save_page(page)
     return path.resolve()

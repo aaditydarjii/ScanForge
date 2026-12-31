@@ -1,7 +1,7 @@
 from html import escape
 
 from scanforge.analysis import TESTS
-from scanforge.store import level, runs
+from scanforge.store import level, page_for, runs
 from scanforge.ui import STYLE
 
 LINKS = [("Scan", "/"), ("Dashboard", "/dashboard"), ("History", "/history"), ("Learn", "/learn"), ("About", "/about")]
@@ -94,7 +94,10 @@ def history():
         counts = " | ".join(f"{name}: {run[name]}" for name in COLOURS)
         cards += box(f"<b>{run['at']}</b><br>{escape(run['target'])}<br>"
                      f"Score <b>{run['score']}/100</b> ({rating(run['score'])})<br><small>{counts}<br>{change}</small>"
-                     f"<details><summary>Show findings</summary>{items}</details>")
+                     f"<details><summary>Show findings</summary>{items}</details>"
+                     + "<p>"
+                     + (f'<a class="btn" href="/download/run/{run["id"]}/html">Download report</a> ' if page_for(run["id"]) else "")
+                     + f'<a class="btn" href="/download/run/{run["id"]}/csv">Download CSV</a></p>')
     return layout("History", f"{len(data)} saved scans, newest first.", cards)
 
 def bar(label, value, biggest, colour):
