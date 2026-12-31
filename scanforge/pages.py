@@ -97,7 +97,7 @@ def history():
                      f"<details><summary>Show findings</summary>{items}</details>"
                      + "<p>"
                      + (f'<a class="btn" href="/download/run/{run["id"]}/html">Download report</a> ' if page_for(run["id"]) else "")
-                     + f'<a class="btn" href="/download/run/{run["id"]}/csv">Download CSV</a> <a class="btn" href="/download/run/{run["id"]}/pdf">Download PDF</a></p>')
+                     + f'<a class="btn" href="/download/run/{run["id"]}/pdf">Download PDF</a></p>')
     return layout("History", f"{len(data)} saved scans, newest first.", cards)
 
 def bar(label, value, biggest, colour):

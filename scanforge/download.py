@@ -1,9 +1,6 @@
-import csv
-import io
 from scanforge.pdf import pdf_report
 from pathlib import Path
 
-from scanforge.evidence import confidence_for
 from scanforge.fixes import fix_for
 from scanforge.pages import add_menu, box, layout
 from scanforge.store import level, page_for, runs
@@ -16,19 +13,8 @@ def send(handler, body, kind, filename=None):
     handler.end_headers()
     handler.wfile.write(body)
 
-def csv_report(run):
-    out = io.StringIO()
-    writer = csv.writer(out)
-    writer.writerow(["Target", "Date", "Score", "Severity", "Finding", "Confidence", "Fix"])
-    for finding in run["findings"]:
-        writer.writerow([run["target"], run["at"], run["score"], level(finding), finding,
-                         confidence_for(finding), fix_for(finding)])
-    return out.getvalue().encode("utf-8-sig")
-
 def one_run(handler, run_id, kind):
     run = next((r for r in runs() if r["id"] == run_id), None)
-    if run and kind == "csv":
-        return send(handler, csv_report(run), "text/csv", f"scanforge-scan-{run_id}.csv")
     if run and kind == "html" and page_for(run_id):
         return send(handler, page_for(run_id).encode("utf-8"), "text/html", f"scanforge-scan-{run_id}.html")
     if run and kind == "pdf":
@@ -44,8 +30,6 @@ def download(handler):
         return send(handler, pdf_report(data[0]), "application/pdf", "scanforge-report.pdf")
     if handler.path == "/download/report" and report.exists():
         return send(handler, report.read_bytes(), "text/html", "scanforge-report.html")
-    if handler.path == "/download/csv" and data:
-        return send(handler, csv_report(data[0]), "text/csv", "scanforge-results.csv")
     if data:
         latest = data[0]
         content = (f"<p><b>Latest scan:</b> {latest['target']}<br>{latest['at']} | Score {latest['score']}/100 | "
